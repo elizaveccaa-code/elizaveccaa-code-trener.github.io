@@ -6,19 +6,19 @@
 <title>Колесо Виниченко</title>
 <style>
   :root{
-    --bg-0:#050605;
-    --bg-1:#0a0d09;
-    --bg-2:#10140e;
-    --glass:rgba(255,255,255,0.045);
-    --glass-brd:rgba(255,255,255,0.09);
-    --olive:#5c6b45;
-    --emerald:#2f6d4f;
+    --bg-0:#000000;
+    --bg-1:#050504;
+    --bg-2:#0a0a08;
+    --glass:rgba(255,255,255,0.03);
+    --glass-brd:rgba(255,255,255,0.07);
+    --olive:#3a4230;
+    --emerald:#1c3d2c;
     --lime:#9ee66b;
     --lime-soft:#c7f0a3;
-    --lime-glow:rgba(158,230,107,0.35);
-    --text-0:#f4f6ef;
-    --text-1:rgba(244,246,239,0.68);
-    --text-2:rgba(244,246,239,0.42);
+    --lime-glow:rgba(158,230,107,0.22);
+    --text-0:#f2f3ef;
+    --text-1:rgba(242,243,239,0.62);
+    --text-2:rgba(242,243,239,0.38);
     --radius-lg:28px;
     --radius-md:18px;
     --radius-sm:12px;
@@ -31,8 +31,8 @@
   body{
     min-height:100vh;
     background:
-      radial-gradient(ellipse 900px 600px at 50% -10%, rgba(158,230,107,0.06), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 90% 100%, rgba(47,109,79,0.08), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 50% -10%, rgba(158,230,107,0.035), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 100%, rgba(30,60,45,0.05), transparent 60%),
       linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 55%, var(--bg-0) 100%);
     color:var(--text-0);
     font-family:var(--ff-text);
@@ -56,7 +56,7 @@
     display:flex; align-items:center; justify-content:center; gap:12px;
   }
   .brand{
-    display:flex; align-items:baseline; gap:10px; flex-direction:column; text-align:center;
+    display:flex; align-items:center; gap:10px; flex-direction:column; text-align:center;
   }
   .brand-eyebrow{
     font-size:12px; letter-spacing:0.28em; text-transform:uppercase;
@@ -67,7 +67,7 @@
     font-size:clamp(30px,6vw,46px);
     font-weight:800;
     letter-spacing:-0.02em;
-    background:linear-gradient(180deg,#ffffff 0%, #d8e8c8 60%, var(--lime) 130%);
+    background:linear-gradient(180deg,#ffffff 0%, #d9dbd4 65%, var(--lime) 140%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   .brand-sub{
@@ -92,21 +92,21 @@
     border-radius:50%;
     background:radial-gradient(circle, var(--lime-glow), transparent 70%);
     filter:blur(22px);
-    opacity:0.55;
+    opacity:0.3;
     pointer-events:none;
     transition:opacity .4s ease;
   }
-  .wheel-stage.spinning .wheel-glow{ opacity:0.95; }
-  .wheel-stage.jackpot .wheel-glow{ opacity:1; background:radial-gradient(circle, rgba(158,230,107,0.65), transparent 70%); filter:blur(30px); }
+  .wheel-stage.spinning .wheel-glow{ opacity:0.6; }
+  .wheel-stage.jackpot .wheel-glow{ opacity:1; background:radial-gradient(circle, rgba(158,230,107,0.6), transparent 70%); filter:blur(30px); }
 
   .wheel-ring{
     position:absolute; inset:-3%;
     border-radius:50%;
-    background:conic-gradient(from 0deg, rgba(158,230,107,0.5), rgba(47,109,79,0.15) 25%, rgba(158,230,107,0.5) 50%, rgba(47,109,79,0.15) 75%, rgba(158,230,107,0.5));
+    background:conic-gradient(from 0deg, rgba(158,230,107,0.28), rgba(20,20,18,0.1) 25%, rgba(158,230,107,0.28) 50%, rgba(20,20,18,0.1) 75%, rgba(158,230,107,0.28));
     padding:3px;
     -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px), #000 calc(100% - 3px));
             mask:radial-gradient(farthest-side,transparent calc(100% - 3px), #000 calc(100% - 3px));
-    opacity:0.7;
+    opacity:0.45;
     animation:ringspin 12s linear infinite;
   }
   @keyframes ringspin{ to{ transform:rotate(360deg);} }
@@ -126,8 +126,8 @@
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
     width:17%; height:17%;
     border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #eafcd8, #9ee66b 45%, #2f6d4f 100%);
-    box-shadow:0 0 0 6px rgba(13,16,12,0.9), 0 6px 18px rgba(0,0,0,0.5), 0 0 24px var(--lime-glow);
+    background:radial-gradient(circle at 35% 30%, #2a2e26, #14160f 55%, #050604 100%);
+    box-shadow:0 0 0 2px rgba(158,230,107,0.5), 0 0 0 6px rgba(0,0,0,0.9), 0 6px 18px rgba(0,0,0,0.6), 0 0 18px var(--lime-glow);
     z-index:5;
     display:flex; align-items:center; justify-content:center;
   }
@@ -181,7 +181,7 @@
   .legend span{
     font-size:11.5px; color:var(--text-2); display:flex; align-items:center; gap:6px;
   }
-  .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12); }
 
   /* ---------- TRAINER BLOCK ---------- */
   .trainer-card{
@@ -208,7 +208,7 @@
     flex:0 0 auto;
     width:118px; height:118px; border-radius:50%;
     padding:3px;
-    background:conic-gradient(from 120deg, var(--lime), var(--emerald), var(--lime));
+    background:conic-gradient(from 120deg, var(--lime), #14160f 35%, #14160f 65%, var(--lime));
     position:relative; z-index:1;
   }
   .trainer-photo img{
@@ -269,9 +269,11 @@
     width:74px; height:74px; margin:0 auto 18px;
     border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    font-size:32px;
-    background:radial-gradient(circle at 35% 30%, #eafcd8, #9ee66b 45%, #2f6d4f 100%);
-    box-shadow:0 8px 26px rgba(158,230,107,0.35);
+    font-size:26px;
+    font-weight:800;
+    color:var(--lime);
+    background:radial-gradient(circle at 35% 30%, #23261e, #101208 60%, #000 100%);
+    box-shadow:0 0 0 2px rgba(158,230,107,0.45), 0 8px 26px rgba(0,0,0,0.5);
   }
   .result-tag{
     font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--lime-soft);
@@ -361,10 +363,10 @@
     <div class="hint" id="hintText"></div>
 
     <div class="legend">
-      <span><i class="dot" style="background:#1c281b"></i>Легко</span>
-      <span><i class="dot" style="background:#22321f"></i>Средне</span>
-      <span><i class="dot" style="background:#28381f"></i>Сложно</span>
-      <span><i class="dot" style="background:#152218"></i>Для тренера</span>
+      <span><i class="dot" style="background:#12130f"></i>Легко</span>
+      <span><i class="dot" style="background:#171912"></i>Средне</span>
+      <span><i class="dot" style="background:#22251a"></i>Сложно</span>
+      <span><i class="dot" style="background:#141810"></i>Для тренера</span>
       <span><i class="dot" style="background:#9ee66b"></i>Скидка 500 ₽</span>
     </div>
   </section>
@@ -452,12 +454,12 @@
   ];
 
   var TIER_COLOR = {
-    veryHard:  ["#26361f","#334927"],
-    hard:      ["#1f2e1c","#2a3d22"],
-    medium:    ["#182417","#20301d"],
-    easy:      ["#131c12","#192417"],
-    veryEasy:  ["#0f160e","#141d12"],
-    trainer:   ["#101c16","#16261d"],
+    veryHard:  ["#181a14","#22251a"],
+    hard:      ["#141610","#1c1e16"],
+    medium:    ["#111310","#171912"],
+    easy:      ["#0d0f0c","#12130f"],
+    veryEasy:  ["#0a0b09","#0e0f0c"],
+    trainer:   ["#0e120e","#141810"],
     jackpot:   ["#9ee66b","#c7f0a3"]
   };
   var TIER_LABEL = {
@@ -702,23 +704,16 @@
     }, 220);
   }
 
-  var DEFAULT_LINES = [
-    "Погнали. Прямо сейчас.",
-    "Без разговоров — вперёд.",
-    "Начинай, время пошло.",
-    "Здесь и сразу."
-  ];
-
   function showResult(sector, isJackpot){
     resultCard.classList.toggle('jackpot', isJackpot);
     resultIcon.textContent = isJackpot ? "%" : (sector.tier === 'trainer' ? "Т" : "✓");
     resultTag.textContent = isJackpot ? "Джекпот" : TIER_LABEL[sector.tier];
     resultTitle.textContent = sector.t;
     resultDesc.textContent = isJackpot
-      ? "500 ₽ на следующий блок из 10 тренировок. Скажи мне об этом на тренировке."
+      ? "500 ₽ на следующий блок из 10 тренировок. Напомни мне об этом на тренировке."
       : (sector.tier === 'trainer'
-          ? "В этот раз не ты. Засекай время — сделаю сам."
-          : DEFAULT_LINES[Math.floor(Math.random()*DEFAULT_LINES.length)]);
+          ? "Сейчас выполняю я, а не ты."
+          : "Начинай.");
     overlay.classList.add('show');
 
     if(isJackpot){
@@ -739,7 +734,7 @@
 
   /* ================= CONFETTI ================= */
   function launchConfetti(){
-    var colors = ["#9ee66b","#c7f0a3","#2f6d4f","#eafcd8","#5c6b45"];
+    var colors = ["#9ee66b","#c7f0a3","#e8e8e2","#2a2e26","#050605"];
     var count = 90;
     for(var i=0;i<count;i++){
       (function(){
